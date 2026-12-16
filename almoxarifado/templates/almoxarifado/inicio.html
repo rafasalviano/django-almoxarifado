@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head><meta charset="utf-8"><title>Almoxarifado</title><link rel="stylesheet" href="{% static 'almoxarifado/style.css' %}"></head>
+    <body>
+        <h1>Almoxarifado</h1>
+        <a href="{% url 'adicionar' %}">adicionar produto</a>
+        <a href="{% url 'exportar' %}">Exportar CSV</a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Sair</button>
+        </form>
+        <p>Olá, {{ user.username }}</p>
+        <form method="get">
+            <input type="text" name="busca"
+                value="{{ busca }}"
+                placeholder="Buscar produto">
+
+            <button type="submit">Filtrar</button>
+
+            <a href="{% url 'inicio' %}">Limpar</a>
+        </form>
+        <table>
+            <tr><th>Codigo</th><th>Nome</th><th>Qtd</th><th>Preço</th><th>Imagem</th>
+            <th>Ações</th></tr>
+            {% for p in produtos %}
+            <tr><td>{{p.codigo}}</td><td>{{p.nome}}</td><td>{{p.quantidade}}</td><td>R$ {{ p.preco }}</td>
+            <td>
+                {% if p.imagem %}
+                    <img src="{{ p.imagem.url }}" width="80" alt="{{ p.nome }}">
+                {% else %}
+                    Sem imagem
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'editar' p.pk %}">Editar</a> 
+                <form method="post" action="{% url 'remover' p.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Remover</button>
+                </form>
+            </td></tr>
+            {% empty %}<tr><td colspan="6">Estoque vazio</td></tr>
+            {% endfor %}
+        </table>
+        <div>
+            {% if produtos.has_previous %}
+                <a href="?page={{ produtos.previous_page_number }}&busca={{ busca|urlencode }}">
+                    Anterior
+                </a>
+            {% endif %}
+
+            Página {{ produtos.number }}
+            de {{ produtos.paginator.num_pages }}
+
+            {% if produtos.has_next %}
+                <a href="?page={{ produtos.next_page_number }}&busca={{ busca|urlencode }}">
+                    Próxima
+                </a>
+            {% endif %}
+        </div>
+    </body>
+</html>
+
+
+

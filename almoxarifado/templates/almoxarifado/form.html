@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head><meta charset="utf-8"><title>{{ titulo }}</title><link rel="stylesheet" href="{% static 'almoxarifado/style.css' %}"></head>
+    <body>
+        <h1>{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvar</button>
+        </form>
+    </body>
+</html>
+
+
+<!-- 
+O método as_p herdado gera algo parecido com:
+
+    <form method="POST">
+        <input type="hidden" name="csrfmiddlewaretoken" value="...">
+
+        <p>
+            <label for="id_codigo">Código:</label>
+            <input type="number" name="codigo" id="id_codigo">
+        </p>
+
+        <p>
+            <label for="id_nome">Nome:</label>
+            <input type="text" name="nome" id="id_nome">
+        </p>
+
+        <p>
+            <label for="id_quantidade">Quantidade:</label>
+            <input type="number" name="quantidade" id="id_quantidade">
+        </p>
+
+        <p>
+            <label for="id_preco">Preço:</label>
+            <input type="number" name="preco" id="id_preco">
+        </p>
+
+        <button type="submit">Salvar</button>
+    </form> 
+    
+    -->
